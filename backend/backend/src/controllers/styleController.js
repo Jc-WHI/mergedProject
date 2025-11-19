@@ -13,6 +13,10 @@ import { BadRequestError, ForbiddenError, NotFoundError } from '../lib/error.js'
 
 // 스타일 갤러리 목록 조회
 export async function styleListGallery(req, res, next) {
+  // 빈 문자열 파라미터 방어
+  if (req.query.keyword === '') delete req.query.keyword;
+  if (req.query.tag === '') delete req.query.tag;
+
   try {
     console.log('[styleListGallery] query:', req.query);
     const {

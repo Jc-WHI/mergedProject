@@ -1,16 +1,10 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider          = "postgresql"
+  url               = env("DATABASE_URL")
   shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
 }
 
@@ -23,17 +17,17 @@ model Style {
   viewCount     Int        @default(0)
   curationCount Int        @default(0)
   createdAt     DateTime   @default(now())
-  image         Image[]
-  tag           Tag[]      @relation("StyleTags")
-  item          Item[]
   curating      Curating[]
+  image         Image[]
+  item          Item[]
+  tag           Tag[]      @relation("StyleTags")
 }
 
 model Image {
   id        Int    @id @default(autoincrement())
   imageUrls String
-  style     Style  @relation(fields: [styleId], references: [id], onDelete: Cascade)
   styleId   Int
+  style     Style  @relation(fields: [styleId], references: [id], onDelete: Cascade)
 }
 
 model Tag {
@@ -48,18 +42,8 @@ model Item {
   brand      String
   price      Float
   categories Category
-  style      Style    @relation(fields: [styleId], references: [id], onDelete: Cascade)
   styleId    Int
-}
-
-enum Category {
-  top
-  bottom
-  outer
-  dress
-  shoes
-  bag
-  accessory
+  style      Style    @relation(fields: [styleId], references: [id], onDelete: Cascade)
 }
 
 model Curating {
@@ -72,15 +56,25 @@ model Curating {
   practicality      Int      @default(0)
   costEffectiveness Int      @default(0)
   createdAt         DateTime @default(now())
-  style             Style    @relation(fields: [styleId], references: [id], onDelete: Cascade)
   styleId           Int
   Comment           Comment?
+  style             Style    @relation(fields: [styleId], references: [id], onDelete: Cascade)
 }
 
 model Comment {
   id         Int      @id @default(autoincrement())
   content    String
   createdAt  DateTime @default(now())
-  curating   Curating @relation(fields: [curatingId], references: [id], onDelete: Cascade)
   curatingId Int      @unique
+  curating   Curating @relation(fields: [curatingId], references: [id], onDelete: Cascade)
+}
+
+enum Category {
+  top
+  bottom
+  outer
+  dress
+  shoes
+  bag
+  accessory
 }

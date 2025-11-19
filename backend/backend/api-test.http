@@ -1,0 +1,97 @@
+### Style Gallery List (Latest)
+GET https://nb06-howdoilook-team2.onrender.com/styles?sortBy=latest&searchBy=nickname&page=1&pageSize=10
+Content-Type: application/json
+
+### Style Gallery List (Most Curated)
+GET https://nb06-howdoilook-team2.onrender.com/styles?sortBy=mostCurated&searchBy=nickname&page=1&pageSize=10
+Content-Type: application/json
+
+### Style Detail (ID 확인 필요: DB에 20번이 없을 수도 있음)
+GET https://nb06-howdoilook-team2.onrender.com/styles/20
+Content-Type: application/json
+
+### Create Style
+POST https://nb06-howdoilook-team2.onrender.com/styles
+Content-Type: application/json
+
+{
+  "title": "팀원 DB 테스트 스타일",
+  "nickname": "테스터",
+  "content": "Render 서버로 직접 쏘는 테스트입니다.",
+  "password": "12341234",
+  "imageUrls": ["https://example.com/image1.jpg"],
+  "tags": ["캐주얼"],
+  "categories": { 
+    "top": { "name": "셔츠", "brand": "브랜드", "price": 10000 } 
+  }
+}
+
+### Curating List (ID 확인 필요: Style ID 1번이 있어야 함)
+GET https://nb06-howdoilook-team2.onrender.com/styles/1/curations?page=1&pageSize=5&searchBy=nickname
+Content-Type: application/json
+
+### Create Curating
+POST https://nb06-howdoilook-team2.onrender.com/styles/1/curations
+Content-Type: application/json
+
+{
+  "nickname": "큐레이터",
+  "content": "큐레이팅 내용입니다.",
+  "password": "12341234",
+  "trendy": 3,
+  "personality": 4,
+  "practicality": 5,
+  "costEffectiveness": 2
+}
+
+### Delete Curating (ID 확인 필요)
+DELETE https://nb06-howdoilook-team2.onrender.com/curations/1
+Content-Type: application/json
+
+{
+  "password": "12341234"
+}
+
+### Update Curating (ID 확인 필요)
+PUT https://nb06-howdoilook-team2.onrender.com/curations/1
+Content-Type: application/json
+
+{
+  "nickname": "수정된 큐레이터",
+  "content": "수정된 내용",
+  "password": "12341234",
+  "trendy": 5,
+  "personality": 5,
+  "practicality": 5,
+  "costEffectiveness": 5
+}
+
+### Comment List (for Curating) (ID 확인 필요)
+GET https://nb06-howdoilook-team2.onrender.com/curations/1/comments
+Content-Type: application/json
+
+### Create Comment
+POST https://nb06-howdoilook-team2.onrender.com/curations/1/comments
+Content-Type: application/json
+
+{
+  "content": "댓글 내용",
+  "password": "12341234"
+}
+
+### Delete Comment (ID 확인 필요)
+DELETE https://nb06-howdoilook-team2.onrender.com/comments/1
+Content-Type: application/json
+
+{
+  "password": "12341234"
+}
+
+### Update Comment (ID 확인 필요)
+PUT https://nb06-howdoilook-team2.onrender.com/comments/1
+Content-Type: application/json
+
+{
+  "content": "수정된 댓글 내용",
+  "password": "12341234"
+}
