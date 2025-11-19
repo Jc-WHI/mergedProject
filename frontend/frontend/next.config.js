@@ -26,9 +26,13 @@ const nextConfig = {
         protocol: "https",
         hostname: "sprint-be-project.s3.ap-northeast-2.amazonaws.com",
       },
-      // 👇 [추가됨] Render 배포 서버 주소 허용 설정
+      // 👇 [Render 서버 설정] https와 http 둘 다 허용해야 합니다.
       {
         protocol: "https",
+        hostname: "nb06-howdoilook-team2.onrender.com",
+      },
+      {
+        protocol: "http", // 👈 이 부분이 빠져서 에러가 났던 것입니다!
         hostname: "nb06-howdoilook-team2.onrender.com",
       },
     ],
