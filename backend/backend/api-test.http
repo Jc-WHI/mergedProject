@@ -7,7 +7,7 @@ GET https://nb06-howdoilook-team2.onrender.com/styles?sortBy=mostCurated&searchB
 Content-Type: application/json
 
 ### Style Detail (ID 확인 필요: DB에 20번이 없을 수도 있음)
-GET https://nb06-howdoilook-team2.onrender.com/styles/20
+GET https://nb06-howdoilook-team2.onrender.com/styles/28
 Content-Type: application/json
 
 ### Create Style
@@ -27,11 +27,11 @@ Content-Type: application/json
 }
 
 ### Curating List (ID 확인 필요: Style ID 1번이 있어야 함)
-GET https://nb06-howdoilook-team2.onrender.com/styles/1/curations?page=1&pageSize=5&searchBy=nickname
+GET https://nb06-howdoilook-team2.onrender.com/styles/28/curations?page=1&pageSize=5&searchBy=nickname
 Content-Type: application/json
 
 ### Create Curating
-POST https://nb06-howdoilook-team2.onrender.com/styles/1/curations
+POST https://nb06-howdoilook-team2.onrender.com/styles/28/curations
 Content-Type: application/json
 
 {
@@ -45,7 +45,7 @@ Content-Type: application/json
 }
 
 ### Delete Curating (ID 확인 필요)
-DELETE https://nb06-howdoilook-team2.onrender.com/curations/1
+DELETE https://nb06-howdoilook-team2.onrender.com/curations/17
 Content-Type: application/json
 
 {
@@ -53,7 +53,7 @@ Content-Type: application/json
 }
 
 ### Update Curating (ID 확인 필요)
-PUT https://nb06-howdoilook-team2.onrender.com/curations/1
+PUT https://nb06-howdoilook-team2.onrender.com/curations/18
 Content-Type: application/json
 
 {
@@ -67,11 +67,11 @@ Content-Type: application/json
 }
 
 ### Comment List (for Curating) (ID 확인 필요)
-GET https://nb06-howdoilook-team2.onrender.com/curations/1/comments
+GET https://nb06-howdoilook-team2.onrender.com/curations/18/comments
 Content-Type: application/json
 
 ### Create Comment
-POST https://nb06-howdoilook-team2.onrender.com/curations/1/comments
+POST https://nb06-howdoilook-team2.onrender.com/curations/18/comments
 Content-Type: application/json
 
 {
@@ -80,7 +80,7 @@ Content-Type: application/json
 }
 
 ### Delete Comment (ID 확인 필요)
-DELETE https://nb06-howdoilook-team2.onrender.com/comments/1
+DELETE https://nb06-howdoilook-team2.onrender.com/comments/7
 Content-Type: application/json
 
 {
@@ -88,7 +88,7 @@ Content-Type: application/json
 }
 
 ### Update Comment (ID 확인 필요)
-PUT https://nb06-howdoilook-team2.onrender.com/comments/1
+PUT https://nb06-howdoilook-team2.onrender.com/comments/9
 Content-Type: application/json
 
 {
