@@ -1,9 +1,6 @@
-import path from "path";
-import { fileURLToPath } from "url";
+const path = require("path");
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   sassOptions: {
@@ -13,31 +10,29 @@ const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "localhost",
-        port: "4000",
-      },
-      {
-        protocol: "http",
-        hostname: "localhost",
-        port: "3000",
-      },
-      {
-        protocol: "https",
-        hostname: "sprint-be-project.s3.ap-northeast-2.amazonaws.com",
-      },
-      // 👇 [Render 서버 설정] https와 http 둘 다 허용해야 합니다.
-      {
         protocol: "https",
         hostname: "nb06-howdoilook-team2.onrender.com",
       },
       {
-        protocol: "http", // 👈 이 부분이 빠져서 에러가 났던 것입니다!
+        protocol: "http",
+        hostname: "localhost",
+      },
+      {
+        protocol: "http",
         hostname: "nb06-howdoilook-team2.onrender.com",
       },
     ],
     domains: ["example.com"],
   },
+  webpack: (config) => {
+    // tsconfig.json alias와 동일하게 webpack alias 지정
+    config.resolve.alias["@libs"] = path.resolve(__dirname, "src/libs");
+    config.resolve.alias["@styles"] = path.resolve(__dirname, "src/styles");
+    config.resolve.alias["@services"] = path.resolve(__dirname, "src/services");
+    config.resolve.alias["@app"] = path.resolve(__dirname, "src/app");
+    config.resolve.alias["@"] = path.resolve(__dirname, "src");
+    return config;
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
